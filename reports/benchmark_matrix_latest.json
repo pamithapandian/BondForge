@@ -1,0 +1,346 @@
+{
+  "metadata": {
+    "python_version": "3.13.12",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "samples_per_operation": 3,
+    "warmup_calls": 1,
+    "fixture_count": 7,
+    "input_description": "deterministic synthetic fixed-rate bonds; no market data",
+    "optimization_performed": false,
+    "historical_comparison_scope": "original single-fixture benchmark reports only; not a before/after comparison of the expanded matrix"
+  },
+  "benchmarks": {
+    "2y_annual_act_act_isda": {
+      "maturity_years": 2,
+      "coupon_frequency": "ANNUAL",
+      "day_count": "ACT/ACT ISDA",
+      "schedule": {
+        "samples": 3,
+        "median_us": 19.7,
+        "p95_us": 23.3,
+        "p99_us": 23.3,
+        "throughput_calls_per_second": 48000.0,
+        "first_result": "2"
+      },
+      "price": {
+        "samples": 3,
+        "median_us": 355.1,
+        "p95_us": 356.5,
+        "p99_us": 356.5,
+        "throughput_calls_per_second": 2881.57,
+        "first_result": "999999.7110927429389608456136865155"
+      },
+      "yield_solver": {
+        "samples": 3,
+        "median_us": 7573.8,
+        "p95_us": 7702.4,
+        "p99_us": 7702.4,
+        "throughput_calls_per_second": 138.03,
+        "first_result": "0.05250000000000022070491530910120085"
+      },
+      "risk_summary": {
+        "samples": 3,
+        "median_us": 6333.4,
+        "p95_us": 6505.4,
+        "p99_us": 6505.4,
+        "throughput_calls_per_second": 160.0,
+        "first_result": "185.3047183693582279937055357265"
+      }
+    },
+    "5y_semi_annual_act_act_icma": {
+      "maturity_years": 5,
+      "coupon_frequency": "SEMI_ANNUAL",
+      "day_count": "ACT/ACT ICMA",
+      "schedule": {
+        "samples": 3,
+        "median_us": 91.0,
+        "p95_us": 100.2,
+        "p99_us": 100.2,
+        "throughput_calls_per_second": 10822.51,
+        "first_result": "10"
+      },
+      "price": {
+        "samples": 3,
+        "median_us": 1565.6,
+        "p95_us": 1778.4,
+        "p99_us": 1778.4,
+        "throughput_calls_per_second": 660.75,
+        "first_result": "1000000.000000000000000000000000000"
+      },
+      "yield_solver": {
+        "samples": 3,
+        "median_us": 4319.3,
+        "p95_us": 4976.6,
+        "p99_us": 4976.6,
+        "throughput_calls_per_second": 220.41,
+        "first_result": "0.05249999995883181017784746613217055"
+      },
+      "risk_summary": {
+        "samples": 3,
+        "median_us": 4425.0,
+        "p95_us": 4589.2,
+        "p99_us": 4589.2,
+        "throughput_calls_per_second": 223.65,
+        "first_result": "434.7901531838755659364214693492"
+      }
+    },
+    "10y_quarterly_act_365_fixed": {
+      "maturity_years": 10,
+      "coupon_frequency": "QUARTERLY",
+      "day_count": "ACT/365 Fixed",
+      "schedule": {
+        "samples": 3,
+        "median_us": 270.6,
+        "p95_us": 292.0,
+        "p99_us": 292.0,
+        "throughput_calls_per_second": 3676.02,
+        "first_result": "40"
+      },
+      "price": {
+        "samples": 3,
+        "median_us": 7303.4,
+        "p95_us": 7526.3,
+        "p99_us": 7526.3,
+        "throughput_calls_per_second": 138.82,
+        "first_result": "999997.7686631691863507536532165816"
+      },
+      "yield_solver": {
+        "samples": 3,
+        "median_us": 132840.3,
+        "p95_us": 137963.4,
+        "p99_us": 137963.4,
+        "throughput_calls_per_second": 7.44,
+        "first_result": "0.05250000000000008705120366520013596"
+      },
+      "risk_summary": {
+        "samples": 3,
+        "median_us": 91346.9,
+        "p95_us": 99068.9,
+        "p99_us": 99068.9,
+        "throughput_calls_per_second": 10.92,
+        "first_result": "774.62224879984863438813013579645"
+      }
+    },
+    "30y_monthly_act_360": {
+      "maturity_years": 30,
+      "coupon_frequency": "MONTHLY",
+      "day_count": "ACT/360",
+      "schedule": {
+        "samples": 3,
+        "median_us": 1719.7,
+        "p95_us": 1807.2,
+        "p99_us": 1807.2,
+        "throughput_calls_per_second": 579.47,
+        "first_result": "360"
+      },
+      "price": {
+        "samples": 3,
+        "median_us": 55277.9,
+        "p95_us": 59964.9,
+        "p99_us": 59964.9,
+        "throughput_calls_per_second": 18.02,
+        "first_result": "999973.1682726102954701362759215478"
+      },
+      "yield_solver": {
+        "samples": 3,
+        "median_us": 1056795.5,
+        "p95_us": 1109052.2,
+        "p99_us": 1109052.2,
+        "throughput_calls_per_second": 0.94,
+        "first_result": "0.05249999999968636798110831968304670"
+      },
+      "risk_summary": {
+        "samples": 3,
+        "median_us": 691767.5,
+        "p95_us": 697554.5,
+        "p99_us": 697554.5,
+        "throughput_calls_per_second": 1.46,
+        "first_result": "1518.11882637773128501044291453035"
+      }
+    },
+    "2y_semi_annual_thirty_360_us": {
+      "maturity_years": 2,
+      "coupon_frequency": "SEMI_ANNUAL",
+      "day_count": "30/360 US",
+      "schedule": {
+        "samples": 3,
+        "median_us": 29.4,
+        "p95_us": 30.9,
+        "p99_us": 30.9,
+        "throughput_calls_per_second": 33670.03,
+        "first_result": "4"
+      },
+      "price": {
+        "samples": 3,
+        "median_us": 209.3,
+        "p95_us": 211.2,
+        "p99_us": 211.2,
+        "throughput_calls_per_second": 4786.98,
+        "first_result": "1000000.000000000000000000000000000"
+      },
+      "yield_solver": {
+        "samples": 3,
+        "median_us": 1630.2,
+        "p95_us": 2153.9,
+        "p99_us": 2153.9,
+        "throughput_calls_per_second": 573.27,
+        "first_result": "0.05249999999607138826814057006846728"
+      },
+      "risk_summary": {
+        "samples": 3,
+        "median_us": 1624.5,
+        "p95_us": 2142.0,
+        "p99_us": 2142.0,
+        "throughput_calls_per_second": 563.33,
+        "first_result": "187.5336898810686165313913903677"
+      }
+    },
+    "10y_quarterly_thirty_e_360": {
+      "maturity_years": 10,
+      "coupon_frequency": "QUARTERLY",
+      "day_count": "30E/360",
+      "schedule": {
+        "samples": 3,
+        "median_us": 281.5,
+        "p95_us": 283.4,
+        "p99_us": 283.4,
+        "throughput_calls_per_second": 3637.25,
+        "first_result": "40"
+      },
+      "price": {
+        "samples": 3,
+        "median_us": 1801.9,
+        "p95_us": 1870.7,
+        "p99_us": 1870.7,
+        "throughput_calls_per_second": 554.69,
+        "first_result": "1000000.000000000000000000000000000"
+      },
+      "yield_solver": {
+        "samples": 3,
+        "median_us": 12175.2,
+        "p95_us": 12352.6,
+        "p99_us": 12352.6,
+        "throughput_calls_per_second": 82.36,
+        "first_result": "0.05250000000000008194377194490338699"
+      },
+      "risk_summary": {
+        "samples": 3,
+        "median_us": 11226.6,
+        "p95_us": 11280.0,
+        "p99_us": 11280.0,
+        "throughput_calls_per_second": 92.17,
+        "first_result": "774.13487624959650104153494050875"
+      }
+    },
+    "30y_semi_annual_thirty_e_360_isda": {
+      "maturity_years": 30,
+      "coupon_frequency": "SEMI_ANNUAL",
+      "day_count": "30E/360 ISDA",
+      "schedule": {
+        "samples": 3,
+        "median_us": 381.4,
+        "p95_us": 389.4,
+        "p99_us": 389.4,
+        "throughput_calls_per_second": 2613.92,
+        "first_result": "60"
+      },
+      "price": {
+        "samples": 3,
+        "median_us": 3080.0,
+        "p95_us": 4031.1,
+        "p99_us": 4031.1,
+        "throughput_calls_per_second": 313.37,
+        "first_result": "1000000.000000000000000000000000000"
+      },
+      "yield_solver": {
+        "samples": 3,
+        "median_us": 18172.9,
+        "p95_us": 18275.6,
+        "p99_us": 18275.6,
+        "throughput_calls_per_second": 54.96,
+        "first_result": "0.05249999999999999744320346745166723"
+      },
+      "risk_summary": {
+        "samples": 3,
+        "median_us": 16004.6,
+        "p95_us": 16064.0,
+        "p99_us": 16064.0,
+        "throughput_calls_per_second": 66.9,
+        "first_result": "1502.37030047139283440984245331495"
+      }
+    },
+    "portfolio_repeated_10": {
+      "samples": 3,
+      "median_us": 68254.7,
+      "p95_us": 69343.3,
+      "p99_us": 69343.3,
+      "throughput_calls_per_second": 14.7,
+      "first_result": "9999977.686631691863507536530"
+    },
+    "portfolio_distinct_7": {
+      "samples": 3,
+      "median_us": 62996.3,
+      "p95_us": 76954.8,
+      "p99_us": 76954.8,
+      "throughput_calls_per_second": 15.22,
+      "first_result": "6999970.648028522420781735543"
+    },
+    "portfolio_distinct_100": {
+      "samples": 3,
+      "median_us": 1004456.3,
+      "p95_us": 1012126.9,
+      "p99_us": 1012126.9,
+      "throughput_calls_per_second": 1.01,
+      "first_result": "99999588.78349205682990514318"
+    },
+    "curve_lookup_6_nodes": {
+      "samples": 30,
+      "median_us": 90.35,
+      "p95_us": 105.5,
+      "p99_us": 122.0,
+      "throughput_calls_per_second": 10775.86,
+      "first_result": "0.7392250679168774327361908990476690"
+    },
+    "memory_portfolio_100": {
+      "peak_traced_bytes": 492988,
+      "measurement": "tracemalloc peak for one 100-bond distinct pricing pass; excludes interpreter baseline"
+    },
+    "concurrent_api_pricing": {
+      "requests": 16,
+      "workers": 4,
+      "aggregate_throughput_requests_per_second": 57.86,
+      "latency_p50_us": 48404.3,
+      "latency_p95_us": 81465.2,
+      "latency_p99_us": 81465.2,
+      "first_price": "1000000.000000000000000000000000000",
+      "method": "in-process FastAPI TestClient; excludes network/socket overhead"
+    }
+  },
+  "historical_original_fixture_comparison": {
+    "price_10y_semiannual": {
+      "before_us": 6885.22,
+      "after_us": 5517.788,
+      "change_percent": -19.86
+    },
+    "curve_discount_lookup_5_nodes": {
+      "before_us": 57.163,
+      "after_us": 68.361,
+      "change_percent": 19.59
+    },
+    "ytm_solve_10y_semiannual": {
+      "before_us": 133543.76,
+      "after_us": 63764.82,
+      "change_percent": -52.25
+    },
+    "risk_summary_10y_semiannual": {
+      "before_us": 105299.58,
+      "after_us": 47319.66,
+      "change_percent": -55.06
+    },
+    "schedule_10y_semiannual": {
+      "before_us": 178.125,
+      "after_us": 140.25,
+      "change_percent": -21.26
+    }
+  }
+}

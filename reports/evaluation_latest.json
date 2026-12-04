@@ -1,0 +1,31 @@
+{
+    "status":  "passed",
+    "failure":  null,
+    "elapsed_seconds":  60.202,
+    "target_seconds":  180,
+    "within_three_minute_target":  true,
+    "python":  "Python 3.13.12",
+    "node":  "v26.14.0",
+    "api_base":  "http://127.0.0.1:52177",
+    "sample_dirty_price":  "999.9999999999999999999999999999999",
+    "sample_clean_price":  "999.9999999999999999999999999999999",
+    "sample_demand_quantities":  [
+                                     "567.3864931111861480962182799355630",
+                                     "500.0000000000000000000000000000000",
+                                     "445.9629526028474239122221599127129"
+                                 ],
+    "sample_arc_elasticity":  "-1.105263157894736842105263158",
+    "backend_tests":  {
+                          "skipped":  0,
+                          "errors":  0,
+                          "tests":  209,
+                          "failures":  0
+                      },
+    "reference_comparisons":  {
+                                  "total":  106,
+                                  "passed":  100,
+                                  "failed":  0,
+                                  "skipped":  6
+                              },
+    "note":  "Backend tests, QuantLib comparisons, demand/pricing sample APIs, both benchmark harnesses, frontend dependency/type/build checks are mandatory; failures stop evaluation."
+}

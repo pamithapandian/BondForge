@@ -1,0 +1,2112 @@
+{
+  "metadata": {
+    "validation_date": "2026-12-04",
+    "python_version": "3.13.12",
+    "bondforge_version": null,
+    "package_versions": {
+      "fastapi": "0.115.12",
+      "uvicorn": "0.34.0",
+      "pydantic": "2.14.4",
+      "pytest": "8.3.5",
+      "hypothesis": "6.170.27",
+      "QuantLib": "1.44"
+    },
+    "quantlib_version": "1.44",
+    "requirements_file": "requirements-validation.txt (optional reference dependency)"
+  },
+  "validation_configuration": {
+    "rate_representation": "annual Decimal fraction; QuantLib reference inputs converted to binary float",
+    "currency_rounding": "BondForge coupons/accrued interest use cent ROUND_HALF_UP; reference tolerances include cent-rounding bounds",
+    "tolerance_policy": "Day-count and curve values use 1e-12 absolute tolerance; price tolerances use half-cent-per-cash-flow bounds; yield and risk tolerances translate that price bound through modified duration and time weights.",
+    "day_count_mapping": "ACT/ACT ISDA, ACT/ACT ISMA with explicit coupon context, ACT/365 Fixed, ACT/360, 30/360 USA, European, and ISDA",
+    "curve_interpolation_mapping": "QuantLib ZeroCurve Linear for linear_zero; DiscountCurve LogLinear for linear_log_discount_factor",
+    "extrapolation": "unsupported outside BondForge node coverage; comparisons stay within nodes"
+  },
+  "test_groups": {
+    "unit": "run separately with Pytest marker; result is not inferred by this report command",
+    "property": "run separately with Pytest marker; result is not inferred by this report command",
+    "reference": "QuantLib comparison cases in this report; Pytest result is separate",
+    "edge": "run separately with Pytest marker; result is not inferred by this report command",
+    "integration": "run separately with Pytest marker; result is not inferred by this report command"
+  },
+  "pytest_results": {
+    "status": "available",
+    "source": "reports/pytest_results.xml",
+    "total": 212,
+    "passed": 212,
+    "failed": 0,
+    "skipped": 0
+  },
+  "summary": {
+    "total": 106,
+    "passed": 100,
+    "failed": 0,
+    "skipped": 6
+  },
+  "reference_comparisons": [
+    {
+      "case_id": "day-count-act_act_isda",
+      "convention": "ACT/ACT ISDA",
+      "inputs": {
+        "start": "2024-01-15",
+        "end": "2024-07-15"
+      },
+      "bondforge_result": "0.4972677595628415300546448087431694",
+      "reference_result": "0.4972677595628415",
+      "absolute_difference": "3.00546448087431694E-17",
+      "relative_difference": "6.043956043956044321557782876464217E-17",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Same interval; ICMA uses the same explicit semiannual reference period."
+    },
+    {
+      "case_id": "day-count-act_act_icma",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "start": "2024-01-15",
+        "end": "2024-07-15",
+        "reference_period_start": "2024-01-15",
+        "reference_period_end": "2024-07-15",
+        "frequency": 2
+      },
+      "bondforge_result": "0.5",
+      "reference_result": "0.5",
+      "absolute_difference": "0.0",
+      "relative_difference": "0",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Same interval; ICMA uses the same explicit semiannual reference period."
+    },
+    {
+      "case_id": "day-count-act_365_fixed",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "start": "2024-01-15",
+        "end": "2024-07-15"
+      },
+      "bondforge_result": "0.4986301369863013698630136986301370",
+      "reference_result": "0.4986301369863014",
+      "absolute_difference": "3.01369863013698630E-17",
+      "relative_difference": "6.043956043956043588002656683975388E-17",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Same interval; ICMA uses the same explicit semiannual reference period."
+    },
+    {
+      "case_id": "day-count-act_360",
+      "convention": "ACT/360",
+      "inputs": {
+        "start": "2024-01-15",
+        "end": "2024-07-15"
+      },
+      "bondforge_result": "0.5055555555555555555555555555555556",
+      "reference_result": "0.5055555555555555",
+      "absolute_difference": "5.55555555555555556E-17",
+      "relative_difference": "1.098901098901099022736384494626266E-16",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Same interval; ICMA uses the same explicit semiannual reference period."
+    },
+    {
+      "case_id": "day-count-thirty_360_us",
+      "convention": "30/360 US",
+      "inputs": {
+        "start": "2024-01-15",
+        "end": "2024-07-15"
+      },
+      "bondforge_result": "0.5",
+      "reference_result": "0.5",
+      "absolute_difference": "0.0",
+      "relative_difference": "0",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Same interval; ICMA uses the same explicit semiannual reference period."
+    },
+    {
+      "case_id": "day-count-thirty_e_360",
+      "convention": "30E/360",
+      "inputs": {
+        "start": "2024-01-15",
+        "end": "2024-07-15"
+      },
+      "bondforge_result": "0.5",
+      "reference_result": "0.5",
+      "absolute_difference": "0.0",
+      "relative_difference": "0",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Same interval; ICMA uses the same explicit semiannual reference period."
+    },
+    {
+      "case_id": "day-count-thirty_e_360_isda",
+      "convention": "30E/360 ISDA",
+      "inputs": {
+        "start": "2024-01-15",
+        "end": "2024-07-15"
+      },
+      "bondforge_result": "0.5",
+      "reference_result": "0.5",
+      "absolute_difference": "0.0",
+      "relative_difference": "0",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Same interval; ICMA uses the same explicit semiannual reference period."
+    },
+    {
+      "case_id": "day-count-isda-leap-boundary",
+      "convention": "ACT/ACT ISDA",
+      "inputs": {
+        "start": "2019-12-31",
+        "end": "2020-01-02"
+      },
+      "bondforge_result": "0.005471966464555730219327793996556628",
+      "reference_result": "0.005471966464555731",
+      "absolute_difference": "7.80672206003443372E-19",
+      "relative_difference": "1.426675786593707047697376492670714E-16",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Splits one day into 2019/365 and one day into 2020/366."
+    },
+    {
+      "case_id": "day-count-30e-isda-maturity-exception",
+      "convention": "30E/360 ISDA",
+      "inputs": {
+        "start": "2024-01-31",
+        "end": "2024-02-29",
+        "is_maturity_date": true
+      },
+      "bondforge_result": "",
+      "reference_result": "",
+      "absolute_difference": "",
+      "relative_difference": "",
+      "absolute_tolerance": "",
+      "relative_tolerance": "",
+      "status": "skipped",
+      "explanation": "BondForge applies the ISDA final-maturity February exception; QuantLib Thirty360.ISDA exposes no maturity-date flag, so this case is not equivalent."
+    },
+    {
+      "case_id": "schedule-regular-1",
+      "convention": "unadjusted EOM schedule",
+      "inputs": {
+        "frequency": 1,
+        "issue_date": "2024-01-31",
+        "maturity_date": "2026-01-31",
+        "end_of_month": true
+      },
+      "bondforge_result": "[datetime.date(2024, 1, 31), datetime.date(2025, 1, 31), datetime.date(2026, 1, 31)]",
+      "reference_result": "[datetime.date(2024, 1, 31), datetime.date(2025, 1, 31), datetime.date(2026, 1, 31)]",
+      "absolute_difference": "0",
+      "relative_difference": "0",
+      "absolute_tolerance": "exact dates",
+      "relative_tolerance": "exact dates",
+      "status": "pass",
+      "explanation": "Both generators use backward date generation, identical tenor, and end-of-month rolling."
+    },
+    {
+      "case_id": "schedule-regular-2",
+      "convention": "unadjusted EOM schedule",
+      "inputs": {
+        "frequency": 2,
+        "issue_date": "2024-01-31",
+        "maturity_date": "2026-01-31",
+        "end_of_month": true
+      },
+      "bondforge_result": "[datetime.date(2024, 1, 31), datetime.date(2024, 7, 31), datetime.date(2025, 1, 31), datetime.date(2025, 7, 31), datetime.date(2026, 1, 31)]",
+      "reference_result": "[datetime.date(2024, 1, 31), datetime.date(2024, 7, 31), datetime.date(2025, 1, 31), datetime.date(2025, 7, 31), datetime.date(2026, 1, 31)]",
+      "absolute_difference": "0",
+      "relative_difference": "0",
+      "absolute_tolerance": "exact dates",
+      "relative_tolerance": "exact dates",
+      "status": "pass",
+      "explanation": "Both generators use backward date generation, identical tenor, and end-of-month rolling."
+    },
+    {
+      "case_id": "schedule-regular-4",
+      "convention": "unadjusted EOM schedule",
+      "inputs": {
+        "frequency": 4,
+        "issue_date": "2024-01-31",
+        "maturity_date": "2026-01-31",
+        "end_of_month": true
+      },
+      "bondforge_result": "[datetime.date(2024, 1, 31), datetime.date(2024, 4, 30), datetime.date(2024, 7, 31), datetime.date(2024, 10, 31), datetime.date(2025, 1, 31), datetime.date(2025, 4, 30), datetime.date(2025, 7, 31), datetime.date(2025, 10, 31), datetime.date(2026, 1, 31)]",
+      "reference_result": "[datetime.date(2024, 1, 31), datetime.date(2024, 4, 30), datetime.date(2024, 7, 31), datetime.date(2024, 10, 31), datetime.date(2025, 1, 31), datetime.date(2025, 4, 30), datetime.date(2025, 7, 31), datetime.date(2025, 10, 31), datetime.date(2026, 1, 31)]",
+      "absolute_difference": "0",
+      "relative_difference": "0",
+      "absolute_tolerance": "exact dates",
+      "relative_tolerance": "exact dates",
+      "status": "pass",
+      "explanation": "Both generators use backward date generation, identical tenor, and end-of-month rolling."
+    },
+    {
+      "case_id": "schedule-regular-12",
+      "convention": "unadjusted EOM schedule",
+      "inputs": {
+        "frequency": 12,
+        "issue_date": "2024-01-31",
+        "maturity_date": "2026-01-31",
+        "end_of_month": true
+      },
+      "bondforge_result": "[datetime.date(2024, 1, 31), datetime.date(2024, 2, 29), datetime.date(2024, 3, 31), datetime.date(2024, 4, 30), datetime.date(2024, 5, 31), datetime.date(2024, 6, 30), datetime.date(2024, 7, 31), datetime.date(2024, 8, 31), datetime.date(2024, 9, 30), datetime.date(2024, 10, 31), datetime.date(2024, 11, 30), datetime.date(2024, 12, 31), datetime.date(2025, 1, 31), datetime.date(2025, 2, 28), datetime.date(2025, 3, 31), datetime.date(2025, 4, 30), datetime.date(2025, 5, 31), datetime.date(2025, 6, 30), datetime.date(2025, 7, 31), datetime.date(2025, 8, 31), datetime.date(2025, 9, 30), datetime.date(2025, 10, 31), datetime.date(2025, 11, 30), datetime.date(2025, 12, 31), datetime.date(2026, 1, 31)]",
+      "reference_result": "[datetime.date(2024, 1, 31), datetime.date(2024, 2, 29), datetime.date(2024, 3, 31), datetime.date(2024, 4, 30), datetime.date(2024, 5, 31), datetime.date(2024, 6, 30), datetime.date(2024, 7, 31), datetime.date(2024, 8, 31), datetime.date(2024, 9, 30), datetime.date(2024, 10, 31), datetime.date(2024, 11, 30), datetime.date(2024, 12, 31), datetime.date(2025, 1, 31), datetime.date(2025, 2, 28), datetime.date(2025, 3, 31), datetime.date(2025, 4, 30), datetime.date(2025, 5, 31), datetime.date(2025, 6, 30), datetime.date(2025, 7, 31), datetime.date(2025, 8, 31), datetime.date(2025, 9, 30), datetime.date(2025, 10, 31), datetime.date(2025, 11, 30), datetime.date(2025, 12, 31), datetime.date(2026, 1, 31)]",
+      "absolute_difference": "0",
+      "relative_difference": "0",
+      "absolute_tolerance": "exact dates",
+      "relative_tolerance": "exact dates",
+      "status": "pass",
+      "explanation": "Both generators use backward date generation, identical tenor, and end-of-month rolling."
+    },
+    {
+      "case_id": "schedule-short-first",
+      "convention": "short-first",
+      "inputs": {
+        "issue_date": "2024-01-15",
+        "maturity_date": "2026-01-31",
+        "frequency": 2,
+        "explicit_stub_date": "null date"
+      },
+      "bondforge_result": "[datetime.date(2024, 1, 15), datetime.date(2024, 1, 31), datetime.date(2024, 7, 31), datetime.date(2025, 1, 31), datetime.date(2025, 7, 31), datetime.date(2026, 1, 31)]",
+      "reference_result": "[datetime.date(2024, 1, 15), datetime.date(2024, 1, 31), datetime.date(2024, 7, 31), datetime.date(2025, 1, 31), datetime.date(2025, 7, 31), datetime.date(2026, 1, 31)]",
+      "absolute_difference": "0",
+      "relative_difference": "0",
+      "absolute_tolerance": "exact dates",
+      "relative_tolerance": "exact dates",
+      "status": "pass",
+      "explanation": "QuantLib uses the equivalent backward/forward generation rule and explicit first or next-to-last date for long stubs."
+    },
+    {
+      "case_id": "schedule-long-first",
+      "convention": "long-first",
+      "inputs": {
+        "issue_date": "2024-01-15",
+        "maturity_date": "2026-01-31",
+        "frequency": 2,
+        "explicit_stub_date": "July 31st, 2024"
+      },
+      "bondforge_result": "[datetime.date(2024, 1, 15), datetime.date(2024, 7, 31), datetime.date(2025, 1, 31), datetime.date(2025, 7, 31), datetime.date(2026, 1, 31)]",
+      "reference_result": "[datetime.date(2024, 1, 15), datetime.date(2024, 7, 31), datetime.date(2025, 1, 31), datetime.date(2025, 7, 31), datetime.date(2026, 1, 31)]",
+      "absolute_difference": "0",
+      "relative_difference": "0",
+      "absolute_tolerance": "exact dates",
+      "relative_tolerance": "exact dates",
+      "status": "pass",
+      "explanation": "QuantLib uses the equivalent backward/forward generation rule and explicit first or next-to-last date for long stubs."
+    },
+    {
+      "case_id": "schedule-short-last",
+      "convention": "short-last",
+      "inputs": {
+        "issue_date": "2024-01-31",
+        "maturity_date": "2026-04-15",
+        "frequency": 2,
+        "explicit_stub_date": "null date"
+      },
+      "bondforge_result": "[datetime.date(2024, 1, 31), datetime.date(2024, 7, 31), datetime.date(2025, 1, 31), datetime.date(2025, 7, 31), datetime.date(2026, 1, 31), datetime.date(2026, 4, 15)]",
+      "reference_result": "[datetime.date(2024, 1, 31), datetime.date(2024, 7, 31), datetime.date(2025, 1, 31), datetime.date(2025, 7, 31), datetime.date(2026, 1, 31), datetime.date(2026, 4, 15)]",
+      "absolute_difference": "0",
+      "relative_difference": "0",
+      "absolute_tolerance": "exact dates",
+      "relative_tolerance": "exact dates",
+      "status": "pass",
+      "explanation": "QuantLib uses the equivalent backward/forward generation rule and explicit first or next-to-last date for long stubs."
+    },
+    {
+      "case_id": "schedule-long-last",
+      "convention": "long-last",
+      "inputs": {
+        "issue_date": "2024-01-31",
+        "maturity_date": "2026-04-15",
+        "frequency": 2,
+        "explicit_stub_date": "July 31st, 2025"
+      },
+      "bondforge_result": "[datetime.date(2024, 1, 31), datetime.date(2024, 7, 31), datetime.date(2025, 1, 31), datetime.date(2025, 7, 31), datetime.date(2026, 4, 15)]",
+      "reference_result": "[datetime.date(2024, 1, 31), datetime.date(2024, 7, 31), datetime.date(2025, 1, 31), datetime.date(2025, 7, 31), datetime.date(2026, 4, 15)]",
+      "absolute_difference": "0",
+      "relative_difference": "0",
+      "absolute_tolerance": "exact dates",
+      "relative_tolerance": "exact dates",
+      "status": "pass",
+      "explanation": "QuantLib uses the equivalent backward/forward generation rule and explicit first or next-to-last date for long stubs."
+    },
+    {
+      "case_id": "schedule-custom-first-last",
+      "convention": "custom coupon dates",
+      "inputs": {
+        "first_coupon_date": "2024-04-30",
+        "last_coupon_date": "2025-10-31"
+      },
+      "bondforge_result": "[datetime.date(2024, 1, 15), datetime.date(2024, 4, 30), datetime.date(2024, 7, 31), datetime.date(2024, 10, 31), datetime.date(2025, 1, 31), datetime.date(2025, 4, 30), datetime.date(2025, 7, 31), datetime.date(2025, 10, 31), datetime.date(2026, 1, 31)]",
+      "reference_result": "[datetime.date(2024, 1, 15), datetime.date(2024, 4, 30), datetime.date(2024, 7, 31), datetime.date(2024, 10, 31), datetime.date(2025, 1, 31), datetime.date(2025, 4, 30), datetime.date(2025, 7, 31), datetime.date(2025, 10, 31), datetime.date(2026, 1, 31)]",
+      "absolute_difference": "0",
+      "relative_difference": "0",
+      "absolute_tolerance": "exact dates",
+      "relative_tolerance": "exact dates",
+      "status": "pass",
+      "explanation": "Custom first and last coupon dates map to QuantLib firstDate and nextToLastDate."
+    },
+    {
+      "case_id": "schedule-following-weekend-holiday",
+      "convention": "Following",
+      "inputs": {
+        "calendar": "Saturday/Sunday plus 2024-07-08 holiday",
+        "accrual_dates_unadjusted": true
+      },
+      "bondforge_result": "[datetime.date(2024, 4, 8), datetime.date(2024, 7, 9), datetime.date(2024, 10, 7), datetime.date(2025, 1, 6)]",
+      "reference_result": "[datetime.date(2024, 4, 8), datetime.date(2024, 7, 9), datetime.date(2024, 10, 7), datetime.date(2025, 1, 6), datetime.date(2025, 1, 6)]",
+      "absolute_difference": "0",
+      "relative_difference": "0",
+      "absolute_tolerance": "exact dates",
+      "relative_tolerance": "exact dates",
+      "status": "pass",
+      "explanation": "QuantLib uses a bespoke calendar with the same weekend and explicit holiday; accrual dates are not adjusted."
+    },
+    {
+      "case_id": "regular-semiannual-dirty-price",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.05",
+        "compounding": "semiannual",
+        "day_count": "ACT/ACT ICMA",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1000.000000000000000000000000000000",
+      "reference_result": "1000.0",
+      "absolute_difference": "0E-30",
+      "relative_difference": "0E-29",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QL returns a per-100 price scaled to the same face amount."
+    },
+    {
+      "case_id": "regular-semiannual-clean-price",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.05",
+        "compounding": "semiannual",
+        "day_count": "ACT/ACT ICMA",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1000.000000000000000000000000000000",
+      "reference_result": "1000.0",
+      "absolute_difference": "0E-30",
+      "relative_difference": "0E-29",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Clean price is dirty price less accrued interest in both engines."
+    },
+    {
+      "case_id": "regular-semiannual-accrued-interest",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.05",
+        "compounding": "semiannual",
+        "day_count": "ACT/ACT ICMA",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "0.00",
+      "reference_result": "0.0",
+      "absolute_difference": "0.00",
+      "relative_difference": "0E+28",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge rounds accrued cash interest to cents; QL retains double precision."
+    },
+    {
+      "case_id": "regular-semiannual-macaulay-duration",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.05",
+        "compounding": "semiannual",
+        "day_count": "ACT/ACT ICMA",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1.928011781605026044311603139826758",
+      "reference_result": "1.928011781605026",
+      "absolute_difference": "4.4311603139826758E-17",
+      "relative_difference": "2.298305620463499202899036088030423E-17",
+      "absolute_tolerance": "0.00010000004",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "regular-semiannual-modified-duration",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.05",
+        "compounding": "semiannual",
+        "day_count": "ACT/ACT ICMA",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1.880987104004903457864978673001715",
+      "reference_result": "1.8809871040049035",
+      "absolute_difference": "4.2135021326998285E-17",
+      "relative_difference": "2.240048389342303764525362749903601E-17",
+      "absolute_tolerance": "0.00010000004",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "regular-semiannual-convexity",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.05",
+        "compounding": "semiannual",
+        "day_count": "ACT/ACT ICMA",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "4.53114115143478595504784418056311",
+      "reference_result": "4.531141151434787",
+      "absolute_difference": "1.04495215581943689E-15",
+      "relative_difference": "2.306156707319860304147589750937905E-16",
+      "absolute_tolerance": "0.00030000012",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "regular-semiannual-dv01",
+      "convention": "central 1 bp finite difference",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.05",
+        "compounding": "semiannual",
+        "day_count": "ACT/ACT ICMA",
+        "settlement": "2024-01-31",
+        "bump_bps": "1"
+      },
+      "bondforge_result": "0.1880987125970585766530323639845",
+      "reference_result": "0.18809871259705",
+      "absolute_difference": "8.5766530323639845E-15",
+      "relative_difference": "4.559655360713241975235635205655018E-14",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Both values use central repricing at yield +/- 1 bp."
+    },
+    {
+      "case_id": "regular-semiannual-yield-round-trip",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.05",
+        "compounding": "semiannual",
+        "day_count": "ACT/ACT ICMA",
+        "settlement": "2024-01-31",
+        "source_dirty_price": "1000.000000000000000000000000000000"
+      },
+      "bondforge_result": "0.05",
+      "reference_result": "0.05",
+      "absolute_difference": "0.00",
+      "relative_difference": "0",
+      "absolute_tolerance": "0.00002658179840443481172933575656",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QuantLib solves yield from the same dirty-price basis; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "regular-semiannual-yield-from-reference-price",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.05",
+        "compounding": "semiannual",
+        "day_count": "ACT/ACT ICMA",
+        "settlement": "2024-01-31",
+        "reference_dirty_price": "1000.0"
+      },
+      "bondforge_result": "0.05000000000000001780598872117709058",
+      "reference_result": "0.05",
+      "absolute_difference": "1.780598872117709058E-17",
+      "relative_difference": "3.561197744235418116E-16",
+      "absolute_tolerance": "0.00002658179840443481172933575656",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge reprices the QuantLib dirty price; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "zero-coupon-dirty-price",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0",
+        "frequency": 2,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "924.4568710838906075956798162673264",
+      "reference_result": "924.4568710838907",
+      "absolute_difference": "9.24043201837326736E-14",
+      "relative_difference": "9.995525272627602924714028710295229E-17",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QL returns a per-100 price scaled to the same face amount."
+    },
+    {
+      "case_id": "zero-coupon-clean-price",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0",
+        "frequency": 2,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "924.4568710838906075956798162673264",
+      "reference_result": "924.4568710838907",
+      "absolute_difference": "9.24043201837326736E-14",
+      "relative_difference": "9.995525272627602924714028710295229E-17",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Clean price is dirty price less accrued interest in both engines."
+    },
+    {
+      "case_id": "zero-coupon-accrued-interest",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0",
+        "frequency": 2,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "0.00",
+      "reference_result": "0.0",
+      "absolute_difference": "0.00",
+      "relative_difference": "0E+28",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge rounds accrued cash interest to cents; QL retains double precision."
+    },
+    {
+      "case_id": "zero-coupon-yield-round-trip",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0",
+        "frequency": 2,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31",
+        "source_dirty_price": "924.4568710838906075956798162673264"
+      },
+      "bondforge_result": "0.04",
+      "reference_result": "0.039999999999999925",
+      "absolute_difference": "7.5E-17",
+      "relative_difference": "1.875000000000003515625000000006592E-15",
+      "absolute_tolerance": "1E-8",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QuantLib solves yield from the same dirty-price basis; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "zero-coupon-yield-from-reference-price",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0",
+        "frequency": 2,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31",
+        "reference_dirty_price": "924.4568710838907"
+      },
+      "bondforge_result": "0.04000000000000072956503019872473760",
+      "reference_result": "0.04",
+      "absolute_difference": "7.2956503019872473760E-16",
+      "relative_difference": "1.8239125754968118440E-14",
+      "absolute_tolerance": "1E-8",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge reprices the QuantLib dirty price; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "annual-compounding-dirty-price",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 1,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1018.886072854877264042905088507842",
+      "reference_result": "1018.8831753790948",
+      "absolute_difference": "0.002897475782464042905088507842",
+      "relative_difference": "0.000002843776256670429476687828036438940",
+      "absolute_tolerance": "0.01500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QL returns a per-100 price scaled to the same face amount."
+    },
+    {
+      "case_id": "annual-compounding-clean-price",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 1,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1018.886072854877264042905088507842",
+      "reference_result": "1018.8831753790948",
+      "absolute_difference": "0.002897475782464042905088507842",
+      "relative_difference": "0.000002843776256670429476687828036438940",
+      "absolute_tolerance": "0.01500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Clean price is dirty price less accrued interest in both engines."
+    },
+    {
+      "case_id": "annual-compounding-accrued-interest",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 1,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "0.00",
+      "reference_result": "0.0",
+      "absolute_difference": "0.00",
+      "relative_difference": "0E+28",
+      "absolute_tolerance": "0.01500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge rounds accrued cash interest to cents; QL retains double precision."
+    },
+    {
+      "case_id": "annual-compounding-macaulay-duration",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 1,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1.955426920895298561154727377789411",
+      "reference_result": "1.955429630124523",
+      "absolute_difference": "0.000002709229224438845272622210589",
+      "relative_difference": "0.000001385490524793939956818233752424588",
+      "absolute_tolerance": "0.00005896854755043267267438566731",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "annual-compounding-modified-duration",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 1,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1.880218193168556308802622478643664",
+      "reference_result": "1.8802207981966568",
+      "absolute_difference": "0.000002605028100491197377521356336",
+      "relative_difference": "0.000001385490524830760458633017654046128",
+      "absolute_tolerance": "0.00005896854755043267267438566731",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "annual-compounding-convexity",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 1,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "5.384796290181210735865530147436014",
+      "reference_result": "5.384806323245181",
+      "absolute_difference": "0.000010033063970264134469852563986",
+      "relative_difference": "0.000001863217239021821918918429903592590",
+      "absolute_tolerance": "0.0001770672003158197513729498394",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "annual-compounding-dv01",
+      "convention": "central 1 bp finite difference",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 1,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31",
+        "bump_bps": "1"
+      },
+      "bondforge_result": "0.1915728165998287231894888756305",
+      "reference_result": "0.19157253723295",
+      "absolute_difference": "2.793668787231894888756305E-7",
+      "relative_difference": "0.000001458282501021963185999693556396194",
+      "absolute_tolerance": "0.01500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Both values use central repricing at yield +/- 1 bp."
+    },
+    {
+      "case_id": "annual-compounding-yield-round-trip",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 1,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31",
+        "source_dirty_price": "1018.886072854877264042905088507842"
+      },
+      "bondforge_result": "0.04",
+      "reference_result": "0.03999848753396403",
+      "absolute_difference": "0.00000151246603597",
+      "relative_difference": "0.00003781308067425588014014662577537853",
+      "absolute_tolerance": "0.00001565985252049179818850796610",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QuantLib solves yield from the same dirty-price basis; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "annual-compounding-yield-from-reference-price",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 1,
+        "yield_rate": "0.04",
+        "compounding": "annual",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31",
+        "reference_dirty_price": "1018.8831753790948"
+      },
+      "bondforge_result": "0.04000151247038240477350599041275430",
+      "reference_result": "0.04",
+      "absolute_difference": "0.00000151247038240477350599041275430",
+      "relative_difference": "0.0000378117595601193376497603188575",
+      "absolute_tolerance": "0.00001565985252049179818850796610",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge reprices the QuantLib dirty price; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "quarterly-compounding-dirty-price",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "quarterly",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1028.873718848727691800508356244976",
+      "reference_result": "1028.8899417345922",
+      "absolute_difference": "0.016222885864508199491643755024",
+      "relative_difference": "0.00001576736753511094369404281079633664",
+      "absolute_tolerance": "0.04500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QL returns a per-100 price scaled to the same face amount."
+    },
+    {
+      "case_id": "quarterly-compounding-clean-price",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "quarterly",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1028.873718848727691800508356244976",
+      "reference_result": "1028.8899417345922",
+      "absolute_difference": "0.016222885864508199491643755024",
+      "relative_difference": "0.00001576736753511094369404281079633664",
+      "absolute_tolerance": "0.04500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Clean price is dirty price less accrued interest in both engines."
+    },
+    {
+      "case_id": "quarterly-compounding-accrued-interest",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "quarterly",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "0.00",
+      "reference_result": "0.0",
+      "absolute_difference": "0.00",
+      "relative_difference": "0E+28",
+      "absolute_tolerance": "0.04500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge rounds accrued cash interest to cents; QL retains double precision."
+    },
+    {
+      "case_id": "quarterly-compounding-macaulay-duration",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "quarterly",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1.919666620149140123407511240671768",
+      "reference_result": "1.9196571023056135",
+      "absolute_difference": "0.000009517843526623407511240671768",
+      "relative_difference": "0.000004958095649057300519182773536698397",
+      "absolute_tolerance": "0.0001751882783039202201656505471",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "quarterly-compounding-modified-duration",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "quarterly",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1.903015236826904707219341998187626",
+      "reference_result": "1.9030058015421198",
+      "absolute_difference": "0.000009435284784907219341998187626",
+      "relative_difference": "0.000004958095649136351487300336708209036",
+      "absolute_tolerance": "0.0001751882783039202201656505471",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "quarterly-compounding-convexity",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "quarterly",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "4.189078264416508587210072987412835",
+      "reference_result": "4.189047300177252",
+      "absolute_difference": "0.000030964239256587210072987412835",
+      "relative_difference": "0.000007391713923897926384490492047558473",
+      "absolute_tolerance": "0.0005260448027975248254837068484",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "quarterly-compounding-dv01",
+      "convention": "central 1 bp finite difference",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "quarterly",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31",
+        "bump_bps": "1"
+      },
+      "bondforge_result": "0.1957962381433598605309466368075",
+      "reference_result": "0.19579835459575",
+      "absolute_difference": "0.0000021164523901394690533631925",
+      "relative_difference": "0.00001080934716999613018625272989547162",
+      "absolute_tolerance": "0.04500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Both values use central repricing at yield +/- 1 bp."
+    },
+    {
+      "case_id": "quarterly-compounding-yield-round-trip",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "quarterly",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31",
+        "source_dirty_price": "1028.873718848727691800508356244976"
+      },
+      "bondforge_result": "0.035",
+      "reference_result": "0.03500828558237367",
+      "absolute_difference": "0.00000828558237367",
+      "relative_difference": "0.0002366748966947901565296382459740633",
+      "absolute_tolerance": "0.00004596616445072601656954915923",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QuantLib solves yield from the same dirty-price basis; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "quarterly-compounding-yield-from-reference-price",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "quarterly",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31",
+        "reference_dirty_price": "1028.8899417345922"
+      },
+      "bondforge_result": "0.03499171447941284469987954047574687",
+      "reference_result": "0.035",
+      "absolute_difference": "0.00000828552058715530012045952425313",
+      "relative_difference": "0.000236729159633008574870272121518",
+      "absolute_tolerance": "0.00004596616445072601656954915923",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge reprices the QuantLib dirty price; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "monthly-compounding-dirty-price",
+      "convention": "ACT/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 12,
+        "yield_rate": "0.03",
+        "compounding": "monthly",
+        "day_count": "ACT/360",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1039.438577723053349286065676579972",
+      "reference_result": "1039.349270853545",
+      "absolute_difference": "0.089306869508349286065676579972",
+      "relative_difference": "0.00008592575375071730081700118137010163",
+      "absolute_tolerance": "0.12500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QL returns a per-100 price scaled to the same face amount."
+    },
+    {
+      "case_id": "monthly-compounding-clean-price",
+      "convention": "ACT/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 12,
+        "yield_rate": "0.03",
+        "compounding": "monthly",
+        "day_count": "ACT/360",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1039.438577723053349286065676579972",
+      "reference_result": "1039.349270853545",
+      "absolute_difference": "0.089306869508349286065676579972",
+      "relative_difference": "0.00008592575375071730081700118137010163",
+      "absolute_tolerance": "0.12500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Clean price is dirty price less accrued interest in both engines."
+    },
+    {
+      "case_id": "monthly-compounding-accrued-interest",
+      "convention": "ACT/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 12,
+        "yield_rate": "0.03",
+        "compounding": "monthly",
+        "day_count": "ACT/360",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "0.00",
+      "reference_result": "0.0",
+      "absolute_difference": "0.00",
+      "relative_difference": "0E+28",
+      "absolute_tolerance": "0.12500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge rounds accrued cash interest to cents; QL retains double precision."
+    },
+    {
+      "case_id": "monthly-compounding-macaulay-duration",
+      "convention": "ACT/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 12,
+        "yield_rate": "0.03",
+        "compounding": "monthly",
+        "day_count": "ACT/360",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1.937416380697674013404804756333245",
+      "reference_result": "1.9374911763579954",
+      "absolute_difference": "0.000074795660321386595195243666755",
+      "relative_difference": "0.00003860438758848128143358846193561706",
+      "absolute_tolerance": "0.0004883779959485539224043841437",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "monthly-compounding-modified-duration",
+      "convention": "ACT/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 12,
+        "yield_rate": "0.03",
+        "compounding": "monthly",
+        "day_count": "ACT/360",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1.932584918401669838807785293100494",
+      "reference_result": "1.9326595275391476",
+      "absolute_difference": "0.000074609137477761192214706899506",
+      "relative_difference": "0.00003860438758851689312418049566711995",
+      "absolute_tolerance": "0.0004883779959485539224043841437",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "monthly-compounding-convexity",
+      "convention": "ACT/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 12,
+        "yield_rate": "0.03",
+        "compounding": "monthly",
+        "day_count": "ACT/360",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "4.010363035193094408624318528033464",
+      "reference_result": "4.010573326430529",
+      "absolute_difference": "0.000210291237434591375681471966536",
+      "relative_difference": "0.00005243420835837298150702107501643612",
+      "absolute_tolerance": "0.001480056648832978692619953058",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "monthly-compounding-dv01",
+      "convention": "central 1 bp finite difference",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 12,
+        "yield_rate": "0.03",
+        "compounding": "monthly",
+        "day_count": "ACT/360",
+        "settlement": "2024-01-31",
+        "bump_bps": "1"
+      },
+      "bondforge_result": "0.200880333401750482065375976435",
+      "reference_result": "0.2008708285872",
+      "absolute_difference": "0.000009504814550482065375976435",
+      "relative_difference": "0.00004731804322874056352304166386604398",
+      "absolute_tolerance": "0.12500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Both values use central repricing at yield +/- 1 bp."
+    },
+    {
+      "case_id": "monthly-compounding-yield-round-trip",
+      "convention": "ACT/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 12,
+        "yield_rate": "0.03",
+        "compounding": "monthly",
+        "day_count": "ACT/360",
+        "settlement": "2024-01-31",
+        "source_dirty_price": "1039.438577723053349286065676579972"
+      },
+      "bondforge_result": "0.03",
+      "reference_result": "0.02995554220029204",
+      "absolute_difference": "0.00004445779970796",
+      "relative_difference": "0.001484126022847504186930978497770228",
+      "absolute_tolerance": "0.0001244522137365580451504094941",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QuantLib solves yield from the same dirty-price basis; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "monthly-compounding-yield-from-reference-price",
+      "convention": "ACT/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 12,
+        "yield_rate": "0.03",
+        "compounding": "monthly",
+        "day_count": "ACT/360",
+        "settlement": "2024-01-31",
+        "reference_dirty_price": "1039.349270853545"
+      },
+      "bondforge_result": "0.03004445979775247329505040325374596",
+      "reference_result": "0.03",
+      "absolute_difference": "0.00004445979775247329505040325374596",
+      "relative_difference": "0.001481993258415776501680108458198667",
+      "absolute_tolerance": "0.0001244522137365580451504094941",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge reprices the QuantLib dirty price; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "thirty-360-us-dirty-price",
+      "convention": "30/360 US",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30/360 US",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1009.461850527570221841121466852804",
+      "reference_result": "1009.46185052757",
+      "absolute_difference": "2.21841121466852804E-13",
+      "relative_difference": "2.197617684619909982853808779743203E-16",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QL returns a per-100 price scaled to the same face amount."
+    },
+    {
+      "case_id": "thirty-360-us-clean-price",
+      "convention": "30/360 US",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30/360 US",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1009.461850527570221841121466852804",
+      "reference_result": "1009.46185052757",
+      "absolute_difference": "2.21841121466852804E-13",
+      "relative_difference": "2.197617684619909982853808779743203E-16",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Clean price is dirty price less accrued interest in both engines."
+    },
+    {
+      "case_id": "thirty-360-us-accrued-interest",
+      "convention": "30/360 US",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30/360 US",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "0.00",
+      "reference_result": "0.0",
+      "absolute_difference": "0.00",
+      "relative_difference": "0E+28",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge rounds accrued cash interest to cents; QL retains double precision."
+    },
+    {
+      "case_id": "thirty-360-us-macaulay-duration",
+      "convention": "30/360 US",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30/360 US",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1.928397968704378868459857714683607",
+      "reference_result": "1.9283979687043793",
+      "absolute_difference": "4.31540142285316393E-16",
+      "relative_difference": "2.237816826654575732322503984234486E-16",
+      "absolute_tolerance": "0.00009906272331910062483525895177",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "thirty-360-us-modified-duration",
+      "convention": "30/360 US",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30/360 US",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1.885963783573964663530423192844603",
+      "reference_result": "1.885963783573965",
+      "absolute_difference": "3.36469576807155397E-16",
+      "relative_difference": "1.784072312192200196313421896884309E-16",
+      "absolute_tolerance": "0.00009906272331910062483525895177",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "thirty-360-us-convexity",
+      "convention": "30/360 US",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30/360 US",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "4.554508208785801204170143691749147",
+      "reference_result": "4.554508208785802",
+      "absolute_difference": "7.95829856308250853E-16",
+      "relative_difference": "1.747345311120677881503281962986191E-16",
+      "absolute_tolerance": "0.0002971881699573018745057768553",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "thirty-360-us-dv01",
+      "convention": "central 1 bp finite difference",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30/360 US",
+        "settlement": "2024-01-31",
+        "bump_bps": "1"
+      },
+      "bondforge_result": "0.190380851333751783130349005882",
+      "reference_result": "0.1903808513335",
+      "absolute_difference": "2.51783130349005882E-13",
+      "relative_difference": "1.322523397628600414706948450898734E-12",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Both values use central repricing at yield +/- 1 bp."
+    },
+    {
+      "case_id": "thirty-360-us-yield-round-trip",
+      "convention": "30/360 US",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30/360 US",
+        "settlement": "2024-01-31",
+        "source_dirty_price": "1009.461850527570221841121466852804"
+      },
+      "bondforge_result": "0.045",
+      "reference_result": "0.044999999999999735",
+      "absolute_difference": "2.65E-16",
+      "relative_difference": "5.888888888888923567901234568105455E-15",
+      "absolute_tolerance": "0.00002626315631877443573256422341",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QuantLib solves yield from the same dirty-price basis; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "thirty-360-us-yield-from-reference-price",
+      "convention": "30/360 US",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30/360 US",
+        "settlement": "2024-01-31",
+        "reference_dirty_price": "1009.46185052757"
+      },
+      "bondforge_result": "0.04500000000000018220498562638224260",
+      "reference_result": "0.045",
+      "absolute_difference": "1.8220498562638224260E-16",
+      "relative_difference": "4.048999680586272057777777777777778E-15",
+      "absolute_tolerance": "0.00002626315631877443573256422341",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge reprices the QuantLib dirty price; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "thirty-e-360-dirty-price",
+      "convention": "30E/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30E/360",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1009.461850527570221841121466852804",
+      "reference_result": "1009.46185052757",
+      "absolute_difference": "2.21841121466852804E-13",
+      "relative_difference": "2.197617684619909982853808779743203E-16",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QL returns a per-100 price scaled to the same face amount."
+    },
+    {
+      "case_id": "thirty-e-360-clean-price",
+      "convention": "30E/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30E/360",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1009.461850527570221841121466852804",
+      "reference_result": "1009.46185052757",
+      "absolute_difference": "2.21841121466852804E-13",
+      "relative_difference": "2.197617684619909982853808779743203E-16",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Clean price is dirty price less accrued interest in both engines."
+    },
+    {
+      "case_id": "thirty-e-360-accrued-interest",
+      "convention": "30E/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30E/360",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "0.00",
+      "reference_result": "0.0",
+      "absolute_difference": "0.00",
+      "relative_difference": "0E+28",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge rounds accrued cash interest to cents; QL retains double precision."
+    },
+    {
+      "case_id": "thirty-e-360-macaulay-duration",
+      "convention": "30E/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30E/360",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1.928397968704378868459857714683607",
+      "reference_result": "1.9283979687043793",
+      "absolute_difference": "4.31540142285316393E-16",
+      "relative_difference": "2.237816826654575732322503984234486E-16",
+      "absolute_tolerance": "0.00009906272331910062483525895177",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "thirty-e-360-modified-duration",
+      "convention": "30E/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30E/360",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1.885963783573964663530423192844603",
+      "reference_result": "1.885963783573965",
+      "absolute_difference": "3.36469576807155397E-16",
+      "relative_difference": "1.784072312192200196313421896884309E-16",
+      "absolute_tolerance": "0.00009906272331910062483525895177",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "thirty-e-360-convexity",
+      "convention": "30E/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30E/360",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "4.554508208785801204170143691749147",
+      "reference_result": "4.554508208785802",
+      "absolute_difference": "7.95829856308250853E-16",
+      "relative_difference": "1.747345311120677881503281962986191E-16",
+      "absolute_tolerance": "0.0002971881699573018745057768553",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Matched settlement date, coupon schedule, compounding, and reference day counter; tolerance is derived from half-cent-per-cash-flow rounding error and the metric's price sensitivity."
+    },
+    {
+      "case_id": "thirty-e-360-dv01",
+      "convention": "central 1 bp finite difference",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30E/360",
+        "settlement": "2024-01-31",
+        "bump_bps": "1"
+      },
+      "bondforge_result": "0.190380851333751783130349005882",
+      "reference_result": "0.1903808513335",
+      "absolute_difference": "2.51783130349005882E-13",
+      "relative_difference": "1.322523397628600414706948450898734E-12",
+      "absolute_tolerance": "0.02500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Both values use central repricing at yield +/- 1 bp."
+    },
+    {
+      "case_id": "thirty-e-360-yield-round-trip",
+      "convention": "30E/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30E/360",
+        "settlement": "2024-01-31",
+        "source_dirty_price": "1009.461850527570221841121466852804"
+      },
+      "bondforge_result": "0.045",
+      "reference_result": "0.044999999999999735",
+      "absolute_difference": "2.65E-16",
+      "relative_difference": "5.888888888888923567901234568105455E-15",
+      "absolute_tolerance": "0.00002626315631877443573256422341",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QuantLib solves yield from the same dirty-price basis; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "thirty-e-360-yield-from-reference-price",
+      "convention": "30E/360",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 2,
+        "yield_rate": "0.045",
+        "compounding": "semiannual",
+        "day_count": "30E/360",
+        "settlement": "2024-01-31",
+        "reference_dirty_price": "1009.46185052757"
+      },
+      "bondforge_result": "0.04500000000000018220498562638224260",
+      "reference_result": "0.045",
+      "absolute_difference": "1.8220498562638224260E-16",
+      "relative_difference": "4.048999680586272057777777777777778E-15",
+      "absolute_tolerance": "0.00002626315631877443573256422341",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge reprices the QuantLib dirty price; tolerance converts the cumulative cent-rounding price bound through modified duration."
+    },
+    {
+      "case_id": "quarterly-coupon-continuous-yield-dirty-price",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "continuous",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1028.573080309675497996836696522006",
+      "reference_result": "1028.5892999456744",
+      "absolute_difference": "0.016219635998902003163303477994",
+      "relative_difference": "0.00001576881657213297239712151876288920",
+      "absolute_tolerance": "0.04500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QL returns a per-100 price scaled to the same face amount."
+    },
+    {
+      "case_id": "quarterly-coupon-continuous-yield-clean-price",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "continuous",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "1028.573080309675497996836696522006",
+      "reference_result": "1028.5892999456744",
+      "absolute_difference": "0.016219635998902003163303477994",
+      "relative_difference": "0.00001576881657213297239712151876288920",
+      "absolute_tolerance": "0.04500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Clean price is dirty price less accrued interest in both engines."
+    },
+    {
+      "case_id": "quarterly-coupon-continuous-yield-accrued-interest",
+      "convention": "ACT/365 Fixed",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "continuous",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "0.00",
+      "reference_result": "0.0",
+      "absolute_difference": "0.00",
+      "relative_difference": "0E+28",
+      "absolute_tolerance": "0.04500001",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "BondForge rounds accrued cash interest to cents; QL retains double precision."
+    },
+    {
+      "case_id": "quarterly-coupon-continuous-yield-macaulay-duration",
+      "convention": "continuous yield",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "continuous",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "",
+      "reference_result": "",
+      "absolute_difference": "",
+      "relative_difference": "",
+      "absolute_tolerance": "",
+      "relative_tolerance": "",
+      "status": "skipped",
+      "explanation": "QuantLib 1.44 BondFunctions duration/convexity requires compounded rates; no equivalent comparison was forced."
+    },
+    {
+      "case_id": "quarterly-coupon-continuous-yield-modified-duration",
+      "convention": "continuous yield",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "continuous",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "",
+      "reference_result": "",
+      "absolute_difference": "",
+      "relative_difference": "",
+      "absolute_tolerance": "",
+      "relative_tolerance": "",
+      "status": "skipped",
+      "explanation": "QuantLib 1.44 BondFunctions duration/convexity requires compounded rates; no equivalent comparison was forced."
+    },
+    {
+      "case_id": "quarterly-coupon-continuous-yield-convexity",
+      "convention": "continuous yield",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "continuous",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "",
+      "reference_result": "",
+      "absolute_difference": "",
+      "relative_difference": "",
+      "absolute_tolerance": "",
+      "relative_tolerance": "",
+      "status": "skipped",
+      "explanation": "QuantLib 1.44 BondFunctions duration/convexity requires compounded rates; no equivalent comparison was forced."
+    },
+    {
+      "case_id": "quarterly-coupon-continuous-yield-dv01",
+      "convention": "continuous yield",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "continuous",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "",
+      "reference_result": "",
+      "absolute_difference": "",
+      "relative_difference": "",
+      "absolute_tolerance": "",
+      "relative_tolerance": "",
+      "status": "skipped",
+      "explanation": "QuantLib 1.44 BondFunctions duration/convexity requires compounded rates; no equivalent comparison was forced."
+    },
+    {
+      "case_id": "quarterly-coupon-continuous-yield-yield-round-trip",
+      "convention": "continuous yield",
+      "inputs": {
+        "face": "1000",
+        "coupon": "0.05",
+        "frequency": 4,
+        "yield_rate": "0.035",
+        "compounding": "continuous",
+        "day_count": "ACT/365 Fixed",
+        "settlement": "2024-01-31"
+      },
+      "bondforge_result": "",
+      "reference_result": "",
+      "absolute_difference": "",
+      "relative_difference": "",
+      "absolute_tolerance": "",
+      "relative_tolerance": "",
+      "status": "skipped",
+      "explanation": "QuantLib bondYield does not support continuous compounding for this reference API."
+    },
+    {
+      "case_id": "yield-scenario-0",
+      "convention": "semiannual",
+      "inputs": {
+        "yield_rate": "0"
+      },
+      "bondforge_result": "1100.14",
+      "reference_result": "1100.13698630137",
+      "absolute_difference": "0.00301369863",
+      "relative_difference": "0.000002739384883451624612204596756116970",
+      "absolute_tolerance": "0.03",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Includes zero/negative yield and premium/discount cases; cent coupon rounding bound is applied."
+    },
+    {
+      "case_id": "yield-scenario--0.02",
+      "convention": "semiannual",
+      "inputs": {
+        "yield_rate": "-0.02"
+      },
+      "bondforge_result": "1143.775783743235812699661978330555",
+      "reference_result": "1143.7726457366782",
+      "absolute_difference": "0.003138006557612699661978330555",
+      "relative_difference": "0.000002743557969592444935018806544959141",
+      "absolute_tolerance": "0.03",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Includes zero/negative yield and premium/discount cases; cent coupon rounding bound is applied."
+    },
+    {
+      "case_id": "yield-scenario-0.04",
+      "convention": "semiannual",
+      "inputs": {
+        "yield_rate": "0.04"
+      },
+      "bondforge_result": "1019.065179917097737944209536701437",
+      "reference_result": "1019.0623969723831",
+      "absolute_difference": "0.002782944714637944209536701437",
+      "relative_difference": "0.000002730887453904712034294051651461236",
+      "absolute_tolerance": "0.03",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Includes zero/negative yield and premium/discount cases; cent coupon rounding bound is applied."
+    },
+    {
+      "case_id": "yield-scenario-0.06",
+      "convention": "semiannual",
+      "inputs": {
+        "yield_rate": "0.06"
+      },
+      "bondforge_result": "981.3913228792818897901801322022911",
+      "reference_result": "981.3886470773109",
+      "absolute_difference": "0.0026758019709897901801322022911",
+      "relative_difference": "0.000002726546693767691813684693711421551",
+      "absolute_tolerance": "0.03",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Includes zero/negative yield and premium/discount cases; cent coupon rounding bound is applied."
+    },
+    {
+      "case_id": "settlement-before-coupon-dirty",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "settlement": "2024-07-30"
+      },
+      "bondforge_result": "1024.860943895400825475962175765113",
+      "reference_result": "1024.8609438954009",
+      "absolute_difference": "7.4524037824234887E-14",
+      "relative_difference": "7.271624337734636184228656667101709E-17",
+      "absolute_tolerance": "0.03",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Explicit settlement immediately before/after the coupon date; cent accrual/coupon rounding included."
+    },
+    {
+      "case_id": "settlement-before-coupon-clean",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "settlement": "2024-07-30"
+      },
+      "bondforge_result": "1000.000943895400825475962175765113",
+      "reference_result": "999.9983065327636",
+      "absolute_difference": "0.002637362637225475962175765113",
+      "relative_difference": "0.000002637367103520256132896629909606980",
+      "absolute_tolerance": "0.03",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Explicit settlement immediately before/after the coupon date; cent accrual/coupon rounding included."
+    },
+    {
+      "case_id": "settlement-before-coupon-accrued",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "settlement": "2024-07-30"
+      },
+      "bondforge_result": "24.86",
+      "reference_result": "24.862637362637273",
+      "absolute_difference": "0.002637362637273",
+      "relative_difference": "0.0001060773480626934211151063634873971",
+      "absolute_tolerance": "0.03",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Explicit settlement immediately before/after the coupon date; cent accrual/coupon rounding included."
+    },
+    {
+      "case_id": "settlement-after-coupon-dirty",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "settlement": "2024-08-01"
+      },
+      "bondforge_result": "1000.134207986555544002636251083111",
+      "reference_result": "1000.1342079865556",
+      "absolute_difference": "5.5997363748916889E-14",
+      "relative_difference": "5.598984946395278075733328657988858E-17",
+      "absolute_tolerance": "0.03",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Explicit settlement immediately before/after the coupon date; cent accrual/coupon rounding included."
+    },
+    {
+      "case_id": "settlement-after-coupon-clean",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "settlement": "2024-08-01"
+      },
+      "bondforge_result": "999.994207986555544002636251083111",
+      "reference_result": "999.9983384213383",
+      "absolute_difference": "0.004130434782755997363748916889",
+      "relative_difference": "0.000004130441645809699438174722250596888",
+      "absolute_tolerance": "0.03",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Explicit settlement immediately before/after the coupon date; cent accrual/coupon rounding included."
+    },
+    {
+      "case_id": "settlement-after-coupon-accrued",
+      "convention": "ACT/ACT ICMA",
+      "inputs": {
+        "settlement": "2024-08-01"
+      },
+      "bondforge_result": "0.14",
+      "reference_result": "0.13586956521738358",
+      "absolute_difference": "0.00413043478261642",
+      "relative_difference": "0.03040000000005857947648000333031353",
+      "absolute_tolerance": "0.03",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Explicit settlement immediately before/after the coupon date; cent accrual/coupon rounding included."
+    },
+    {
+      "case_id": "curve-discount-linear_zero",
+      "convention": "linear_zero",
+      "inputs": {
+        "valuation_date": "2025-01-01",
+        "query": "2026-07-02"
+      },
+      "bondforge_result": "0.9489192954968229986890382921716903",
+      "reference_result": "0.948919295496823",
+      "absolute_difference": "1.3109617078283097E-18",
+      "relative_difference": "1.381531299921489292700182606290893E-18",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QuantLib ZeroCurve linear-zero or DiscountCurve LogLinear maps the same dates and nodes."
+    },
+    {
+      "case_id": "curve-zero-rate-linear_zero",
+      "convention": "linear_zero",
+      "inputs": {
+        "valuation_date": "2025-01-01",
+        "query": "2026-07-02"
+      },
+      "bondforge_result": "0.03498630136986301369863013698630137",
+      "reference_result": "0.03498630136986304",
+      "absolute_difference": "2.630136986301369863E-17",
+      "relative_difference": "7.517619420516830683661203057041929E-16",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Zero rate at the same interior date, day count, and continuous compounding convention."
+    },
+    {
+      "case_id": "curve-forward-linear_zero",
+      "convention": "continuous",
+      "inputs": {
+        "start": "2026-01-01",
+        "end": "2027-01-01"
+      },
+      "bondforge_result": "0.04999999999999999999999999999999979",
+      "reference_result": "0.05000000000000007",
+      "absolute_difference": "7.000000000000000021E-17",
+      "relative_difference": "1.399999999999998044200000000002738E-15",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Continuous forward rate reconstructed from the same interpolated discount factors."
+    },
+    {
+      "case_id": "curve-forward-simple-linear_zero",
+      "convention": "simple",
+      "inputs": {
+        "start": "2026-01-01",
+        "end": "2027-01-01"
+      },
+      "bondforge_result": "0.051271096376024039697517636335645",
+      "reference_result": "0.05127109637602412",
+      "absolute_difference": "8.0302482363664355E-17",
+      "relative_difference": "1.566232985827394342989694823069939E-15",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Simple forward rate uses the same discount-factor ratio and curve day-count accrual fraction."
+    },
+    {
+      "case_id": "curve-discount-linear_log_discount_factor",
+      "convention": "linear_log_discount_factor",
+      "inputs": {
+        "valuation_date": "2025-01-01",
+        "query": "2026-07-02"
+      },
+      "bondforge_result": "0.9465499779235228057487414902920947",
+      "reference_result": "0.9465499779235228",
+      "absolute_difference": "5.7487414902920947E-18",
+      "relative_difference": "6.073362869759179780851621068799122E-18",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "QuantLib ZeroCurve linear-zero or DiscountCurve LogLinear maps the same dates and nodes."
+    },
+    {
+      "case_id": "curve-zero-rate-linear_log_discount_factor",
+      "convention": "linear_log_discount_factor",
+      "inputs": {
+        "valuation_date": "2025-01-01",
+        "query": "2026-07-02"
+      },
+      "bondforge_result": "0.03665447897623400365630712979890312",
+      "reference_result": "0.036654478976234015",
+      "absolute_difference": "1.134369287020109688E-17",
+      "relative_difference": "3.094763092269325722224190148071516E-16",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Zero rate at the same interior date, day count, and continuous compounding convention."
+    },
+    {
+      "case_id": "curve-forward-linear_log_discount_factor",
+      "convention": "continuous",
+      "inputs": {
+        "start": "2026-01-01",
+        "end": "2027-01-01"
+      },
+      "bondforge_result": "0.04999999999999999999999999999999979",
+      "reference_result": "0.05000000000000007",
+      "absolute_difference": "7.000000000000000021E-17",
+      "relative_difference": "1.399999999999998044200000000002738E-15",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Continuous forward rate reconstructed from the same interpolated discount factors."
+    },
+    {
+      "case_id": "curve-forward-simple-linear_log_discount_factor",
+      "convention": "simple",
+      "inputs": {
+        "start": "2026-01-01",
+        "end": "2027-01-01"
+      },
+      "bondforge_result": "0.051271096376024039697517636335645",
+      "reference_result": "0.05127109637602412",
+      "absolute_difference": "8.0302482363664355E-17",
+      "relative_difference": "1.566232985827394342989694823069939E-15",
+      "absolute_tolerance": "1E-12",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Simple forward rate uses the same discount-factor ratio and curve day-count accrual fraction."
+    },
+    {
+      "case_id": "curve-bond-dirty-price",
+      "convention": "continuous zero curve / linear zero",
+      "inputs": {
+        "face": "1000",
+        "currency": "USD",
+        "settlement": "2025-01-01"
+      },
+      "bondforge_result": "1026.390266651697011767691531684118",
+      "reference_result": "1026.3904321371128",
+      "absolute_difference": "0.000165485415788232308468315882",
+      "relative_difference": "1.612304739081253894087799399001723E-7",
+      "absolute_tolerance": "0.03",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Same curve nodes, interpolation, day count, and outstanding coupon dates; tolerance includes cent coupon rounding."
+    },
+    {
+      "case_id": "curve-bond-settlement-relative-price",
+      "convention": "continuous zero curve / linear zero",
+      "inputs": {
+        "valuation_date": "2025-01-01",
+        "settlement": "2025-04-01",
+        "currency": "USD"
+      },
+      "bondforge_result": "1033.755963568877579005801684139479",
+      "reference_result": "1033.7561302418683",
+      "absolute_difference": "0.000166672990720994198315860521",
+      "relative_difference": "1.612304738468614040511911574991340E-7",
+      "absolute_tolerance": "0.03",
+      "relative_tolerance": "0",
+      "status": "pass",
+      "explanation": "Settlement is after curve valuation; both engines normalize payment discount factors to the settlement date."
+    }
+  ],
+  "discrepancies": []
+}

@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "python_version": "3.13.12",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "batches": 5,
+    "warmups": 2,
+    "scale": 1,
+    "financial_fixture": "synthetic 10-year USD 5.25% semiannual bond; no market data"
+  },
+  "benchmarks": {
+    "schedule_10y_semiannual": {
+      "iterations_per_batch": 100,
+      "batches": 5,
+      "median_microseconds_per_call": 178.125,
+      "median_calls_per_second": 5614.04,
+      "batch_microseconds_per_call": [
+        173.508,
+        178.125,
+        185.456,
+        188.913,
+        157.127
+      ]
+    },
+    "price_10y_semiannual": {
+      "iterations_per_batch": 50,
+      "batches": 5,
+      "median_microseconds_per_call": 6885.22,
+      "median_calls_per_second": 145.24,
+      "batch_microseconds_per_call": [
+        6885.22,
+        7015.384,
+        7101.614,
+        6492.76,
+        6627.278
+      ]
+    },
+    "ytm_solve_10y_semiannual": {
+      "iterations_per_batch": 10,
+      "batches": 5,
+      "median_microseconds_per_call": 133543.76,
+      "median_calls_per_second": 7.49,
+      "batch_microseconds_per_call": [
+        133818.76,
+        129536.76,
+        133543.76,
+        125182.24,
+        137712.78
+      ]
+    },
+    "risk_summary_10y_semiannual": {
+      "iterations_per_batch": 5,
+      "batches": 5,
+      "median_microseconds_per_call": 105299.58,
+      "median_calls_per_second": 9.5,
+      "batch_microseconds_per_call": [
+        105825.8,
+        104608.96,
+        99851.58,
+        106863.84,
+        105299.58
+      ]
+    },
+    "curve_discount_lookup_5_nodes": {
+      "iterations_per_batch": 200,
+      "batches": 5,
+      "median_microseconds_per_call": 57.163,
+      "median_calls_per_second": 17493.68,
+      "batch_microseconds_per_call": [
+        57.163,
+        57.207,
+        68.463,
+        55.456,
+        55.881
+      ]
+    }
+  }
+}
