@@ -1,8 +1,8 @@
 # Problem 1 - High-Precision Bond Pricing Engine
 
-Candidate Name: [not supplied]
-Institution & Roll Identifier: [not supplied]
-GitHub Repository URL: [not supplied]
+Candidate Name: Pamitha P
+Institution & Roll Identifier: College of Engineering Guindy,2023103711
+GitHub Repository URL: https://github.com/pamithapandian/BondForge
 Target Commit Hash: [not available - this workspace has no Git metadata]
 
 ## 1. Problem Definition
